@@ -117,6 +117,12 @@ export interface ApiHandler {
 	 * @returns A promise resolving to the token count
 	 */
 	countTokens(content: Array<Anthropic.Messages.ContentBlockParam>): Promise<number>
+
+	/**
+	 * Optional: Abort the current streaming request. Called when task is cancelled.
+	 * Providers that support cancellation should implement this to stop token generation.
+	 */
+	abort?(): void
 }
 
 export function buildApiHandler(configuration: ProviderSettings): ApiHandler {

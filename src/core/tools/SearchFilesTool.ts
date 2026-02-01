@@ -22,7 +22,8 @@ export class SearchFilesTool extends BaseTool<"search_files"> {
 	async execute(params: SearchFilesParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
 		const { askApproval, handleError, pushToolResult } = callbacks
 
-		const relDirPath = params.path
+		// Trim path to handle models that output paths with extra whitespace
+		const relDirPath = typeof params.path === "string" ? params.path.trim() : ""
 		const regex = params.regex
 		const filePattern = params.file_pattern || undefined
 

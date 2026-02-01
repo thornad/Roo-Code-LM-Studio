@@ -29,7 +29,9 @@ export class SearchAndReplaceTool extends BaseTool<"search_and_replace"> {
 	readonly name = "search_and_replace" as const
 
 	async execute(params: SearchAndReplaceParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
-		const { path: relPath, operations } = params
+		// Trim path to handle models that output paths with extra whitespace
+		const relPath = typeof params.path === "string" ? params.path.trim() : ""
+		const operations = params.operations
 		const { askApproval, handleError, pushToolResult } = callbacks
 
 		try {

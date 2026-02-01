@@ -20,7 +20,9 @@ export class ListFilesTool extends BaseTool<"list_files"> {
 	readonly name = "list_files" as const
 
 	async execute(params: ListFilesParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
-		const { path: relDirPath, recursive } = params
+		// Trim path to handle models that output paths with extra whitespace
+		const relDirPath = typeof params.path === "string" ? params.path.trim() : ""
+		const recursive = params.recursive
 		const { askApproval, handleError, pushToolResult } = callbacks
 
 		try {

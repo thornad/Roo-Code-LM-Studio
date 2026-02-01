@@ -26,7 +26,9 @@ export class ApplyDiffTool extends BaseTool<"apply_diff"> {
 
 	async execute(params: ApplyDiffParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
 		const { askApproval, handleError, pushToolResult } = callbacks
-		let { path: relPath, diff: diffContent } = params
+		// Defensive type handling for native tool calls that bypass parseLegacy()
+		let relPath = typeof params.path === "string" ? params.path.trim() : ""
+		let diffContent = typeof params.diff === "string" ? params.diff : ""
 
 		if (diffContent && !task.api.getModel().id.includes("claude")) {
 			diffContent = unescapeHtmlEntities(diffContent)

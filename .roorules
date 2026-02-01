@@ -1,0 +1,8 @@
+# File Reading Efficiency
+
+Do not use read_file to re-read files you have already read earlier in this conversation unless:
+1. The file appears in the "Recently Modified Files" section of environment_details (this means it was edited externally since you last read it)
+2. The conversation is very long and you genuinely cannot recall the file contents
+3. You need to verify the current state before making edits
+
+If a file is NOT listed in "Recently Modified Files", assume it has not changed since your last read. Reference your earlier read instead of calling read_file again. This saves tokens and improves response time.

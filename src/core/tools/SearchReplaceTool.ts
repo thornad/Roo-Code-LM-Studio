@@ -25,7 +25,10 @@ export class SearchReplaceTool extends BaseTool<"search_replace"> {
 	readonly name = "search_replace" as const
 
 	async execute(params: SearchReplaceParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
-		const { file_path, old_string, new_string } = params
+		// Trim file_path to handle models that output paths with extra whitespace
+		const file_path = typeof params.file_path === "string" ? params.file_path.trim() : ""
+		const old_string = params.old_string
+		const new_string = params.new_string
 		const { askApproval, handleError, pushToolResult } = callbacks
 
 		try {

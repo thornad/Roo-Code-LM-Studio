@@ -28,8 +28,10 @@ export class WriteToFileTool extends BaseTool<"write_to_file"> {
 
 	async execute(params: WriteToFileParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
 		const { pushToolResult, handleError, askApproval } = callbacks
-		const relPath = params.path
-		let newContent = params.content
+		// Defensive type handling for native tool calls that bypass parseLegacy()
+		// Models may send malformed data where path/content are not strings
+		const relPath = typeof params.path === "string" ? params.path.trim() : ""
+		let newContent = typeof params.content === "string" ? params.content : ""
 
 		if (!relPath) {
 			task.consecutiveMistakeCount++
